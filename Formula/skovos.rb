@@ -1,27 +1,27 @@
 class Skovos < Formula
   desc "Governed AI coding and agent oversight in your terminal"
   homepage "https://github.com/haverAI/skovos-cli"
-  version "2.8.0"
+  version "2.8.1"
 
   on_macos do
     on_arm do
-      url "https://github.com/haverAI/skovos-cli/releases/download/v2.8.0/skovos-2.8.0-macos-arm64.tar.gz"
-      sha256 "6913f4d6a4b91d56b3f129dda22a459eca53c81ceba6dcbeebd9bd56cabc178d"
+      url "https://github.com/haverAI/skovos-cli/releases/download/v2.8.1/skovos-2.8.1-macos-arm64.tar.gz"
+      sha256 "a791eaee3f38327f5a08f3b04430340e9803da81841f74f08fc7ec8e29ecaf80"
     end
     on_intel do
-      url "https://github.com/haverAI/skovos-cli/releases/download/v2.8.0/skovos-2.8.0-macos-x64.tar.gz"
-      sha256 "5193d84b241928e242d98729afaf1b28d64386be461993e963de2624b7e554aa"
+      url "https://github.com/haverAI/skovos-cli/releases/download/v2.8.1/skovos-2.8.1-macos-x64.tar.gz"
+      sha256 "726905a83729c05ba1343521632dc4b21b8eda83598e33fc17758be0422db6f9"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/haverAI/skovos-cli/releases/download/v2.8.0/skovos-2.8.0-linux-arm64.tar.gz"
-      sha256 "8b9d1bdfe9096878a1aaa48a270126f255e513cdc11b897a5bdce6326a72377f"
+      url "https://github.com/haverAI/skovos-cli/releases/download/v2.8.1/skovos-2.8.1-linux-arm64.tar.gz"
+      sha256 "ad47b4abb354e6be9757a082b7bc4b9f6cebc5a3bf40d99de07bf09728caafd7"
     end
     on_intel do
-      url "https://github.com/haverAI/skovos-cli/releases/download/v2.8.0/skovos-2.8.0-linux-x64.tar.gz"
-      sha256 "bb1f9a112ff3c12cd32920f76e116ef3d4594ff47bdca4cec6cf6077d421d6cc"
+      url "https://github.com/haverAI/skovos-cli/releases/download/v2.8.1/skovos-2.8.1-linux-x64.tar.gz"
+      sha256 "7c4148d0dfdd5e3d6213939efeb5ff24dc91756aba3b266f790f8638b0688e75"
     end
   end
 
@@ -31,6 +31,7 @@ class Skovos < Formula
   end
 
   test do
+    assert_match "Follow the most recent", shell_output("#{bin}/skovos watch --help")
     assert_equal "#{version} (Skovos)", shell_output("#{bin}/skovos --version").strip
   end
 end
